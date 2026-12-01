@@ -2,7 +2,7 @@
 
 pkgbase=linux-zen-akasha
 pkgver=7.2.15.zen1
-pkgrel=2
+pkgrel=3
 pkgdesc='Linux ZEN Akasha'
 url='https://github.com/zen-kernel/zen-kernel'
 arch=(
@@ -113,7 +113,7 @@ prepare() {
     scripts/config --disable CONFIG_CPU_SUP_ZHAOXIN
     scripts/config --disable CONFIG_GENERIC_CPU
 #    scripts/config --enable  CONFIG_MHASWELL
-    scripts/config -set-val CONFIG_X86_64_VERSION 3
+    scripts/config --set-val CONFIG_X86_64_VERSION 3
     scripts/config --set-val CONFIG_NR_CPUS 8
     scripts/config --disable CONFIG_MICROCODE_AMD
     scripts/config --disable CONFIG_NUMA
