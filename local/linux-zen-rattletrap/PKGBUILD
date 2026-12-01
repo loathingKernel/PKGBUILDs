@@ -2,7 +2,7 @@
 
 pkgbase=linux-zen-rattletrap
 pkgver=7.2.15.zen1
-pkgrel=1
+pkgrel=3
 pkgdesc='Linux ZEN Rattletrap'
 url='https://github.com/zen-kernel/zen-kernel'
 arch=(
@@ -113,7 +113,7 @@ prepare() {
     scripts/config --disable CONFIG_CPU_SUP_ZHAOXIN
     scripts/config --disable CONFIG_GENERIC_CPU
 #    scripts/config --enable  CONFIG_MZEN5
-    scripts/config -set-val CONFIG_X86_64_VERSION 3
+    scripts/config --set-val CONFIG_X86_64_VERSION 3
     scripts/config --set-val CONFIG_NR_CPUS 32
     scripts/config --enable CONFIG_MICROCODE_AMD
     scripts/config --disable CONFIG_NUMA
