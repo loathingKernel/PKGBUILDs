@@ -6,7 +6,7 @@
 
 pkgname=wine
 pkgver=11.22
-pkgrel=1
+pkgrel=2
 _tkg_commit=27eb089439117f450bfe455b2dc97c9589748ade
 
 _pkgbasever=${pkgver/rc/-rc}
@@ -209,7 +209,7 @@ package() {
   find "$pkgdir"/usr/lib/wine -iname "*.def" -delete
 
   # Load ntsync module
-  install -Dm644 "$srcdir/ntsync.conf" "$pkgdir/usr/lib/modules-load.d/10-ntsync.conf"
+  install -Dm644 "$srcdir/ntsync.conf" "$pkgdir/usr/lib/modules-load.d/10-$pkgname.conf"
 }
 
 # vim:set ts=8 sts=2 sw=2 et:
