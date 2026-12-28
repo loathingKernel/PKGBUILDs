@@ -18,7 +18,7 @@ on:
     branches:
       - master
     paths:
-      - local/rare-bin/.SRCINFO
+      - public/rare-bin/.SRCINFO
 
 jobs:
   repository:
@@ -27,7 +27,7 @@ jobs:
         repository: [public]
     uses: ./.github/workflows/_job_pkgrepo.yml
     with:
-      pkgdir: local/rare-bin
+      pkgdir: public/rare-bin
       repository: ${{ matrix.repository }}
       action: ${{ inputs.action != '' && inputs.action || 'build' }}
       multilib: false
