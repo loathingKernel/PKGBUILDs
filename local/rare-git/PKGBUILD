@@ -1,7 +1,8 @@
-# Maintainer: Dummerle
+# Maintainer: loathingkernel at cachyos dot org
+# Contributor: Dummerle
 
 pkgname=rare-git
-pkgver=1.12.0.r221.g1165644f
+pkgver=1.12.0.r247.gf654e06b
 pkgrel=1
 pkgdesc="Open source alternative for Epic Games Launcher, using Legendary"
 arch=('any')
@@ -15,7 +16,7 @@ depends=(
 makedepends=(
   git
   patchelf
-  python313
+  python
 )
 optdepends=(
   "wine: run Windows games"
@@ -35,7 +36,7 @@ pkgver() {
 
 prepare() {
   cd Rare
-  python3.13 -m venv venv
+  python -m venv venv
   source venv/bin/activate
   pip install nuitka ruff
   pip install -r packaging/requirements.in
@@ -54,7 +55,7 @@ build() {
     '--output-dir=build'
     '--show-scons'
     '--clang'
-    '--lto=no'
+    '--lto=yes'
     '--static-libpython=no'
     '--standalone'
     '--enable-plugin=anti-bloat'
